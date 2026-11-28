@@ -191,6 +191,11 @@ export default function TicketDetails() {
       </div>
     );
   }
+  const eventTimestamp = new Date(eventDetails.eventDate).getTime();
+  const isAtLeast48HoursBeforeEvent =
+    Number.isFinite(eventTimestamp) &&
+    Date.now() <= eventTimestamp - 48 * 60 * 60 * 1000;
+
   return ( 
       <IonPage>
         <IonHeader>
@@ -286,7 +291,7 @@ export default function TicketDetails() {
             </div>
           </div>
          {/* Refund mode must be customer controlled (1)*/}
-          {eventDetails?.refundMode ===1 && (orderDetails?.salesOrderStatus || salesOrderStatus) === "PaymentSucceeded" && (
+          {eventDetails.refundMode === 1 && isAtLeast48HoursBeforeEvent && (orderDetails?.salesOrderStatus || salesOrderStatus) === "PaymentSucceeded" && (
             <div className="ml-auto mt-4">
               <button onClick={()=>history.push(`/refundorder`, 
               {orderId:orderDetails?.salesOrderId || salesOrderId, eventId: eventDetails?.eventId,

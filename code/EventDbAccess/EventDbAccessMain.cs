@@ -272,7 +272,7 @@ namespace EventManagementDbAccess
         }
         else
         {
-          cmd.Parameters.AddWithValue("@eventDate",DateTime.UtcNow);
+          cmd.Parameters.AddWithValue("@eventDate",DateTime.UtcNow.AddDays(-1));
         }
         
         if (isLive.HasValue)

@@ -206,12 +206,15 @@ export default function TicketSalesDashboard() {
 
   // 3. Check-in Data
     const selectedDate = selectedEventData?.eventDate ? new Date(selectedEventData.eventDate) : null;
+    selectedDate?.setHours(0, 0, 0, 0);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
     const checkInQuery = useQuery(
       ['event-checkins', selectedEventData?.eventId],
       () => fetchCheckIns(selectedEventData?.eventId),
       {
-        enabled: !!selectedEventData?.eventId && !!selectedDate && selectedDate <= new Date(),
+        enabled: !!selectedEventData?.eventId && !!selectedDate && selectedDate <= today,
         staleTime: 1000 * 60 * 5,
         cacheTime: 1000 * 60 * 5,
       }
