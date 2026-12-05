@@ -39,13 +39,13 @@ if (!builder.Environment.IsDevelopment())
     {
         config.Path = "/global/";
         config.Optional = true;
-        config.ReloadAfter = TimeSpan.FromMinutes(15);
+        config.ReloadAfter = TimeSpan.FromHours(2);
     });
 
     builder.Configuration.AddSystemsManager(configSource =>
     {
         configSource.Path = "/prod/";
-        configSource.ReloadAfter = TimeSpan.FromMinutes(5); // Optional: How often to refresh
+        configSource.ReloadAfter = TimeSpan.FromHours(2); // Optional: How often to refresh
         configSource.Optional = true; // Optional: Don't crash if AWS is down
     });
 }

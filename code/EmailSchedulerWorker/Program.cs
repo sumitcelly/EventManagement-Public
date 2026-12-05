@@ -30,14 +30,14 @@ IHostBuilder builder = Host.CreateDefaultBuilder(args)
                 
                 awsConfig.Path = "/global/";
                 awsConfig.Optional = true;
-                awsConfig.ReloadAfter = TimeSpan.FromMinutes(15);
+                awsConfig.ReloadAfter = TimeSpan.FromHours(2);
             });
 
             config.AddSystemsManager(awsConfig =>
             {
                 awsConfig.Path = "/prod/";
                 awsConfig.Optional = true;
-                awsConfig.ReloadAfter = TimeSpan.FromMinutes(5);
+                awsConfig.ReloadAfter = TimeSpan.FromHours(2);
             }); 
         }    
         
